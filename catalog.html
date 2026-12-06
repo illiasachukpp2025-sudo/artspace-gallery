@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#faf9f6">
+  <meta name="color-scheme" content="light dark">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="description" content="Переглядай і фільтруй каталог сучасного українського мистецтва за жанром, автором і технікою в галереї «Артпростір».">
+  <title>Каталог — Артпростір</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/theme.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Перейти до основного вмісту</a>
+  <header class="header">
+    <div class="container header__inner">
+      <a href="index.html" class="logo">
+        <img class="logo__image" src="assets/logoart.webp" width="48" height="48" alt="">
+        <span class="logo__text">Артпростір</span><span class="logo__dot">.</span>
+      </a>
+      <nav class="nav" id="mainNav" aria-label="Головна навігація">
+        <ul class="nav__list">
+          <li><a href="index.html" class="nav__link">Головна</a></li>
+          <li><a href="catalog.html" class="nav__link">Каталог</a></li>
+          <li><a href="favorites.html" class="nav__link">Моя добірка <span class="fav-badge" id="favCount">0</span></a></li>
+          <li><a href="about.html" class="nav__link">Про нас</a></li>
+          <li><a href="contact.html" class="nav__link">Контакти</a></li>
+        </ul>
+      </nav>
+      <div class="header__actions">
+        <button class="theme-btn" id="themeToggle" type="button">🌙</button>
+        <button class="ambient-btn" id="ambientToggle" type="button" aria-label="Увімкнути атмосферу галереї" aria-pressed="false" title="Атмосфера галереї">
+          <span class="ambient-btn__icon" id="ambientIcon" aria-hidden="true">🔈</span>
+          <span class="ambient-btn__label">Атмосфера галереї</span>
+        </button>
+        <span class="sr-only" id="ambientStatus" role="status" aria-live="polite"></span>
+        <button class="burger" id="burgerBtn" type="button" aria-label="Меню" aria-controls="mainNav" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="main-content" tabindex="-1">
+    <div class="page-header">
+      <h1>Каталог галереї</h1>
+      <p>Фільтруй роботи за жанром, автором і технікою виконання. Натисни на картину для повноекранного перегляду.</p>
+    </div>
+
+    <!-- Потрійна фільтрація + пошук -->
+    <section class="filter-bar" aria-label="Фільтри каталогу">
+      <input type="search" id="searchInput" class="input" placeholder="Пошук за назвою..." aria-label="Пошук за назвою або автором">
+      <select id="genreFilter" class="select" aria-label="Фільтр за жанром"><option value="all">Усі жанри</option></select>
+      <select id="authorFilter" class="select" aria-label="Фільтр за автором"><option value="all">Усі автори</option></select>
+      <select id="techniqueFilter" class="select" aria-label="Фільтр за технікою"><option value="all">Усі техніки</option></select>
+      <select id="sortFilter" class="select" aria-label="Сортування робіт">
+        <option value="default">За замовчуванням</option>
+        <option value="price-asc">Від дешевших до дорожчих</option>
+        <option value="price-desc">Від дорожчих до дешевших</option>
+        <option value="year-desc">За роком: найновіші першими</option>
+      </select>
+      <button id="resetBtn" class="btn btn--outline" type="button">Скинути</button>
+    </section>
+
+    <section class="cards-grid" id="catalogGrid"></section>
+    <div class="empty-box hidden" id="catalogEmpty">
+      <p>За обраними фільтрами робіт не знайдено.</p>
+    </div>
+  </main>
+
+  <!-- Lightbox -->
+  <div class="lightbox hidden" id="lightbox" role="dialog" aria-modal="true">
+    <div class="lightbox__box">
+      <button class="lightbox__close" id="lightboxClose" aria-label="Закрити">&times;</button>
+      <div class="lightbox__visual">
+        <div class="lightbox__view-switch" role="group" aria-label="Режим перегляду роботи">
+          <button class="lightbox__view-button is-active" id="lbViewArtwork" type="button" aria-pressed="true">Тільки робота</button>
+          <button class="lightbox__view-button" id="lbViewRoom" type="button" aria-pressed="false">В інтер’єрі</button>
+        </div>
+        <div class="lightbox__room is-art-only" id="lbRoom" data-wall="white" data-scale="2">
+          <span class="lightbox__room-window" aria-hidden="true"></span>
+          <div class="lightbox__sofa" aria-hidden="true"><span></span></div>
+          <div class="lightbox__artwork-frame">
+            <img id="lbImg" width="800" height="457" alt="">
+          </div>
+        </div>
+        <div class="lightbox__room-controls hidden" id="lbRoomControls">
+          <fieldset class="lightbox__wall-picker">
+            <legend>Колір стіни</legend>
+            <button class="lightbox__wall-swatch is-selected" type="button" data-wall="white" aria-label="Біла стіна" aria-pressed="true"></button>
+            <button class="lightbox__wall-swatch" type="button" data-wall="beige" aria-label="Тепла бежева стіна" aria-pressed="false"></button>
+            <button class="lightbox__wall-swatch" type="button" data-wall="graphite" aria-label="Графітова стіна" aria-pressed="false"></button>
+            <button class="lightbox__wall-swatch" type="button" data-wall="olive" aria-label="Оливкова стіна" aria-pressed="false"></button>
+            <button class="lightbox__wall-swatch" type="button" data-wall="terracotta" aria-label="Теракотова стіна" aria-pressed="false"></button>
+          </fieldset>
+          <div class="lightbox__scale-control">
+            <label for="lbScale">Розмір картини <output id="lbScaleValue" for="lbScale">Середній</output></label>
+            <input id="lbScale" type="range" min="1" max="3" step="1" value="2" aria-valuetext="Середній">
+            <div class="lightbox__scale-labels" aria-hidden="true"><span>Маленький</span><span>Середній</span><span>Великий</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="lightbox__info">
+        <span class="art-card__meta" id="lbMeta"></span>
+        <h2 id="lbTitle"></h2>
+        <p id="lbAuthor" style="color:var(--text-muted)"></p>
+        <p id="lbDesc"></p>
+        <strong id="lbPrice" style="font-size:1.2rem; margin-top:auto;"></strong>
+        <div class="lightbox__controls">
+          <button class="btn btn--outline btn--sm" id="lbPrev" type="button">← Попередня</button>
+          <span id="lbCounter" class="lightbox__counter" aria-live="polite"></span>
+          <button class="btn btn--outline btn--sm" id="lbNext" type="button">Наступна →</button>
+        </div>
+        <button class="btn btn--outline btn--sm" id="lbShare" type="button">Поділитися роботою</button>
+        <a href="favorites.html" class="btn btn--primary" style="margin-top:0.5rem;">Розрахувати принт у калькуляторі</a>
+      </div>
+    </div>
+  </div>
+  <div class="toast" id="shareToast" role="status" aria-live="polite"></div>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <p class="footer__copyright">
+          <img src="assets/logoart.webp" width="48" height="48" alt="" aria-hidden="true">
+          <span>© 2026 Галерея «Артпростір». Усі права захищено.</span>
+        </p>
+        <p class="footer__description">Відкривай сучасне українське мистецтво, зберігай улюблені роботи й розраховуй вартість принтів онлайн.</p>
+      </div>
+      <p class="footer__location">м. Рівне • Сучасне мистецтво та освітні ініціативи</p>
+      <nav class="footer__nav" aria-label="Нижня навігація">
+        <ul>
+          <li><a href="index.html">Головна</a></li>
+          <li><a href="catalog.html">Каталог</a></li>
+          <li><a href="favorites.html">Моя добірка</a></li>
+          <li><a href="about.html">Про нас</a></li>
+          <li><a href="contact.html">Контакти</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="js/main.js" defer></script>
+  <script src="js/catalog.js" defer></script>
+  <script src="js/router.js" defer></script>
+</body>
+</html>

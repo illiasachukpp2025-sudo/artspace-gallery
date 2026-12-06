@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#faf9f6">
+  <meta name="color-scheme" content="light dark">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="description" content="Дізнайся про місію, історію та ініціативи незалежної галереї сучасного українського мистецтва «Артпростір».">
+  <title>Про нас — Артпростір</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/theme.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Перейти до основного вмісту</a>
+  <header class="header">
+    <div class="container header__inner">
+      <a href="index.html" class="logo">
+        <img class="logo__image" src="assets/logoart.webp" width="48" height="48" alt="">
+        <span class="logo__text">Артпростір</span><span class="logo__dot">.</span>
+      </a>
+      <nav class="nav" id="mainNav" aria-label="Головна навігація">
+        <ul class="nav__list">
+          <li><a href="index.html" class="nav__link">Головна</a></li>
+          <li><a href="catalog.html" class="nav__link">Каталог</a></li>
+          <li><a href="favorites.html" class="nav__link">Моя добірка <span class="fav-badge" id="favCount">0</span></a></li>
+          <li><a href="about.html" class="nav__link">Про нас</a></li>
+          <li><a href="contact.html" class="nav__link">Контакти</a></li>
+        </ul>
+      </nav>
+      <div class="header__actions">
+        <button class="theme-btn" id="themeToggle" type="button">🌙</button>
+        <button class="ambient-btn" id="ambientToggle" type="button" aria-label="Увімкнути атмосферу галереї" aria-pressed="false" title="Атмосфера галереї">
+          <span class="ambient-btn__icon" id="ambientIcon" aria-hidden="true">🔈</span>
+          <span class="ambient-btn__label">Атмосфера галереї</span>
+        </button>
+        <span class="sr-only" id="ambientStatus" role="status" aria-live="polite"></span>
+        <button class="burger" id="burgerBtn" type="button" aria-label="Меню" aria-controls="mainNav" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="main-content" tabindex="-1">
+    <div class="page-header">
+      <h1>Про «Артпростір»</h1>
+      <p>Незалежна галерея та цифрова платформа, що об’єднує українських митців, колекціонерів і поціновувачів сучасної культури.</p>
+    </div>
+
+    <div class="two-col" style="margin-bottom:3rem;">
+      <section class="panel">
+        <h2 style="margin-bottom:0.8rem;">Наш маніфест</h2>
+        <p style="color:var(--text-muted); margin-bottom:0.8rem;">
+          Ми віримо, що мистецтво не повинно бути закритим у межах елітарних інституцій. Наш простір створено як відкриту точку діалогу — без бар’єрів, складного жаргону та формальності.
+        </p>
+        <p style="color:var(--text-muted);">
+          Кожна виставка, лекція та цифровий каталог покликані підтримувати локальних авторів і робити сучасну українську візуальну культуру доступною для кожного.
+        </p>
+      </section>
+
+      <section class="panel">
+        <h2 style="margin-bottom:0.8rem;">Історія розвитку</h2>
+        <div class="timeline">
+          <div class="timeline__item">
+            <span class="timeline__year">2022</span>
+            <h4>Заснування ініціативи</h4>
+            <p style="color:var(--text-muted); font-size:0.92rem;">Перші камерні виставки та благодійні аукціони на підтримку локальних художників.</p>
+          </div>
+          <div class="timeline__item">
+            <span class="timeline__year">2024</span>
+            <h4>Відкриття фізичної галереї</h4>
+            <p style="color:var(--text-muted); font-size:0.92rem;">Запуск двох виставкових залів, освітнього лекторію та майстерні друкованої графіки.</p>
+          </div>
+          <div class="timeline__item">
+            <span class="timeline__year">2026</span>
+            <h4>Цифрова платформа «Артпростір»</h4>
+            <p style="color:var(--text-muted); font-size:0.92rem;">Запуск онлайн-каталогу з інтерактивною добіркою та ШІ-калькулятором принтів і ліцензій.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section class="about-section" aria-labelledby="aboutWhyTitle">
+      <div class="about-section__intro">
+        <h2 id="aboutWhyTitle">Чому «Артпростір»?</h2>
+        <p>Знайомитися з українським мистецтвом, зберігати улюблене й планувати власну покупку можна в одному місці.</p>
+      </div>
+      <div class="about-features">
+        <article class="about-feature">
+          <span class="about-feature__number">01</span>
+          <h3>Українське мистецтво поруч</h3>
+          <p>Відкривай роботи сучасних українських митців і дізнавайся більше про авторів та їхні техніки.</p>
+        </article>
+        <article class="about-feature">
+          <span class="about-feature__number">02</span>
+          <h3>Пошук без зайвого</h3>
+          <p>Знаходь твори за назвою, жанром, автором або технікою та переглядай їхні деталі.</p>
+        </article>
+        <article class="about-feature">
+          <span class="about-feature__number">03</span>
+          <h3>Зручно обрати й порахувати</h3>
+          <p>Зберігай улюблене у власній добірці та розраховуй орієнтовну вартість принту чи ліцензії.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="about-section" aria-labelledby="aboutStepsTitle">
+      <div class="about-section__intro">
+        <h2 id="aboutStepsTitle">Що можна зробити на сайті</h2>
+        <p>Усього кілька кроків — і ти вже ближче до роботи, яка тобі до душі.</p>
+      </div>
+      <ol class="about-steps">
+        <li class="about-step">
+          <span class="about-step__number">1</span>
+          <div>
+            <h3>Знайди роботу</h3>
+            <p>Перейди до каталогу та скористайся пошуком і фільтрами.</p>
+          </div>
+        </li>
+        <li class="about-step">
+          <span class="about-step__number">2</span>
+          <div>
+            <h3>Роздивись деталі</h3>
+            <p>Відкрий картину, щоб переглянути її опис, автора й вартість.</p>
+          </div>
+        </li>
+        <li class="about-step">
+          <span class="about-step__number">3</span>
+          <div>
+            <h3>Збережи у добірку</h3>
+            <p>Натисни на сердечко, щоб повернутися до вподобаних творів пізніше.</p>
+          </div>
+        </li>
+        <li class="about-step">
+          <span class="about-step__number">4</span>
+          <div>
+            <h3>Розрахуй вартість</h3>
+            <p>Обери роботу, формат і тип продукту в калькуляторі та надішли запит із розрахунком.</p>
+          </div>
+        </li>
+      </ol>
+      <a href="catalog.html" class="btn btn--primary">Перейти до каталогу</a>
+    </section>
+
+    <section class="about-section about-video" aria-labelledby="behindScenesTitle">
+      <div class="about-section__intro">
+        <h2 id="behindScenesTitle">За лаштунками створення робіт</h2>
+        <p>Зазирни у творчий процес і побач, як народжуються мистецькі ідеї.</p>
+      </div>
+      <div class="about-video__stage" id="behindScenesPlayer"
+        data-video-id="BTQlleLNrVA">
+        <img src="assets/art-6.webp" srcset="assets/art-6-480.webp 480w, assets/art-6-640.webp 640w, assets/art-6.webp 799w" sizes="(max-width: 819px) calc(100vw - 32px), 800px" width="800" height="457" alt="Прев’ю відео: За лаштунками створення робіт" loading="lazy" decoding="async">
+        <button class="about-video__play" type="button" aria-label="Відтворити відео: За лаштунками створення робіт">
+          <span aria-hidden="true">▶</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <p class="footer__copyright">
+          <img src="assets/logoart.webp" width="48" height="48" alt="" aria-hidden="true">
+          <span>© 2026 Галерея «Артпростір». Усі права захищено.</span>
+        </p>
+        <p class="footer__description">Відкривай сучасне українське мистецтво, зберігай улюблені роботи й розраховуй вартість принтів онлайн.</p>
+      </div>
+      <p class="footer__location">м. Рівне • Сучасне мистецтво та освітні ініціативи</p>
+      <nav class="footer__nav" aria-label="Нижня навігація">
+        <ul>
+          <li><a href="index.html">Головна</a></li>
+          <li><a href="catalog.html">Каталог</a></li>
+          <li><a href="favorites.html">Моя добірка</a></li>
+          <li><a href="about.html">Про нас</a></li>
+          <li><a href="contact.html">Контакти</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="js/main.js" defer></script>
+  <script src="js/router.js" defer></script>
+</body>
+</html>

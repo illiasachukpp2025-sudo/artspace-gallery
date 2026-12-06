@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#faf9f6">
+  <meta name="color-scheme" content="light dark">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="description" content="Переглядай збережені мистецькі роботи та розраховуй вартість артпринтів і ліцензій у калькуляторі галереї «Артпростір».">
+  <title>Моя добірка та Калькулятор — Артпростір</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/theme.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Перейти до основного вмісту</a>
+  <header class="header">
+    <div class="container header__inner">
+      <a href="index.html" class="logo">
+        <img class="logo__image" src="assets/logoart.webp" width="48" height="48" alt="">
+        <span class="logo__text">Артпростір</span><span class="logo__dot">.</span>
+      </a>
+      <nav class="nav" id="mainNav" aria-label="Головна навігація">
+        <ul class="nav__list">
+          <li><a href="index.html" class="nav__link">Головна</a></li>
+          <li><a href="catalog.html" class="nav__link">Каталог</a></li>
+          <li><a href="favorites.html" class="nav__link">Моя добірка <span class="fav-badge" id="favCount">0</span></a></li>
+          <li><a href="about.html" class="nav__link">Про нас</a></li>
+          <li><a href="contact.html" class="nav__link">Контакти</a></li>
+        </ul>
+      </nav>
+      <div class="header__actions">
+        <button class="theme-btn" id="themeToggle" type="button">🌙</button>
+        <button class="ambient-btn" id="ambientToggle" type="button" aria-label="Увімкнути атмосферу галереї" aria-pressed="false" title="Атмосфера галереї">
+          <span class="ambient-btn__icon" id="ambientIcon" aria-hidden="true">🔈</span>
+          <span class="ambient-btn__label">Атмосфера галереї</span>
+        </button>
+        <span class="sr-only" id="ambientStatus" role="status" aria-live="polite"></span>
+        <button class="burger" id="burgerBtn" type="button" aria-label="Меню" aria-controls="mainNav" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="main-content" tabindex="-1">
+    <div class="page-header">
+      <h1>Моя добірка & ШІ-Калькулятор</h1>
+      <p>Збережені тобою роботи та інтелектуальний розрахунок вартості арт-принтів або комерційних ліцензій.</p>
+    </div>
+
+    <div class="two-col">
+      <!-- Список збережених -->
+      <section>
+        <h2 style="margin-bottom:1rem;">Збережені роботи</h2>
+        <div class="cards-grid" id="favGrid"></div>
+        <div class="empty-box" id="favEmpty">
+          <p style="margin-bottom:1rem;">Твоя добірка поки порожня. Додай роботи сердечком у каталозі.</p>
+          <a href="catalog.html" class="btn btn--primary btn--sm">Відкрити каталог</a>
+        </div>
+      </section>
+
+      <!-- ШІ-Калькулятор -->
+      <aside class="panel">
+        <h2 style="margin-bottom:1rem;">ШІ-Калькулятор вартості</h2>
+        <section class="calc-preview" aria-label="Попередній перегляд обраної роботи">
+          <div class="calc-preview__stage">
+            <div class="calc-preview__frame" id="calcPreviewFrame">
+              <div class="calc-preview__mat">
+                <div class="calc-preview__artwork" id="calcPreviewArtwork">
+                  <img id="calcPreviewImage" width="800" height="457" alt="">
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="calc-preview__orientation" role="group" aria-label="Орієнтація зображення">
+            <button class="calc-preview__orientation-button is-active" type="button" data-preview-orientation="portrait" aria-pressed="true">
+              <span class="calc-preview__orientation-icon" aria-hidden="true"></span>
+              Вертикально
+            </button>
+            <button class="calc-preview__orientation-button" type="button" data-preview-orientation="landscape" aria-pressed="false">
+              <span class="calc-preview__orientation-icon" aria-hidden="true"></span>
+              Горизонтально
+            </button>
+          </div>
+          <div class="calc-preview__scale">
+            <strong id="calcPreviewFormat">A4</strong>
+            <span id="calcPreviewDimensions">21 × 29,7 см</span>
+          </div>
+          <div class="calc-preview__ruler" aria-hidden="true">
+            <span id="calcPreviewRuler"></span>
+          </div>
+        </section>
+
+        <form id="calcForm">
+          <div class="form-group">
+            <label for="calcArtwork">Оберіть роботу</label>
+            <select id="calcArtwork" class="select"></select>
+          </div>
+          <div class="form-group">
+            <label for="calcType">Тип продукту / ліцензії</label>
+            <select id="calcType" class="select">
+              <option value="paper">Fine Art принт на папері (×0.35)</option>
+              <option value="canvas">Друк на натуральному полотні (×0.55)</option>
+              <option value="commercial">Комерційна цифрова ліцензія (×1.2)</option>
+              <option value="exclusive">Ексклюзивні виставкові права (×2.5)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="calcSize">Формат / Роздільна здатність</label>
+            <select id="calcSize" class="select">
+              <option value="1">A4 / Web HD (×1.0)</option>
+              <option value="1.35">A3 / 4K Print (×1.35)</option>
+              <option value="1.8">A2 / Галерейний формат (×1.8)</option>
+              <option value="2.4">A1 / Великий інтер’єрний (×2.4)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="calcQty">Кількість примірників</label>
+            <input type="number" id="calcQty" class="input" min="1" max="50" value="1">
+          </div>
+          <div class="form-group">
+            <label style="display:flex; align-items:center; gap:0.5rem; cursor:pointer;">
+              <input type="checkbox" id="calcFrame">
+              <span>Додати авторську дерев’яну раму (+850 грн/шт)</span>
+            </label>
+          </div>
+        </form>
+
+        <div class="calc-result">
+          <div class="calc-result__label">Детальний розрахунок</div>
+          <dl class="calc-breakdown">
+            <div class="calc-breakdown__row">
+              <dt>Базова вартість</dt>
+              <dd id="calcBaseLine">—</dd>
+            </div>
+            <div class="calc-breakdown__row">
+              <dt>Коефіцієнт типу</dt>
+              <dd id="calcTypeLine">—</dd>
+            </div>
+            <div class="calc-breakdown__row">
+              <dt>Формат</dt>
+              <dd id="calcSizeLine">—</dd>
+            </div>
+            <div class="calc-breakdown__row">
+              <dt>Кількість</dt>
+              <dd id="calcQtyLine">—</dd>
+            </div>
+            <div class="calc-breakdown__row">
+              <dt>Рама</dt>
+              <dd id="calcFrameLine">—</dd>
+            </div>
+            <div class="calc-breakdown__row">
+              <dt>Проміжна сума</dt>
+              <dd id="calcSubtotalLine">—</dd>
+            </div>
+            <div class="calc-breakdown__row">
+              <dt>Знижка</dt>
+              <dd id="calcDiscountLine">—</dd>
+            </div>
+          </dl>
+          <div class="calc-breakdown__total">
+            <span>Разом до сплати</span>
+            <strong class="calc-price" id="calcTotal">0 грн</strong>
+          </div>
+          <p class="ai-note" id="aiRecommendation"></p>
+        </div>
+        <button class="btn btn--primary btn--full calc-request-btn" id="requestQuoteBtn" type="button">
+          Оформити запит із цим розрахунком
+        </button>
+        <p class="form-status" id="quoteRequestStatus" role="status" aria-live="polite"></p>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <p class="footer__copyright">
+          <img src="assets/logoart.webp" width="48" height="48" alt="" aria-hidden="true">
+          <span>© 2026 Галерея «Артпростір». Усі права захищено.</span>
+        </p>
+        <p class="footer__description">Відкривай сучасне українське мистецтво, зберігай улюблені роботи й розраховуй вартість принтів онлайн.</p>
+      </div>
+      <p class="footer__location">м. Рівне • Сучасне мистецтво та освітні ініціативи</p>
+      <nav class="footer__nav" aria-label="Нижня навігація">
+        <ul>
+          <li><a href="index.html">Головна</a></li>
+          <li><a href="catalog.html">Каталог</a></li>
+          <li><a href="favorites.html">Моя добірка</a></li>
+          <li><a href="about.html">Про нас</a></li>
+          <li><a href="contact.html">Контакти</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="js/main.js" defer></script>
+  <script src="js/favorites.js" defer></script>
+  <script src="js/router.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#faf9f6">
+  <meta name="color-scheme" content="light dark">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="description" content="Зв’яжися з галереєю «Артпростір» у Рівному щодо виставок, придбання робіт, оренди простору чи співпраці.">
+  <title>Контакти — Артпростір</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/theme.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Перейти до основного вмісту</a>
+  <header class="header">
+    <div class="container header__inner">
+      <a href="index.html" class="logo">
+        <img class="logo__image" src="assets/logoart.webp" width="48" height="48" alt="">
+        <span class="logo__text">Артпростір</span><span class="logo__dot">.</span>
+      </a>
+      <nav class="nav" id="mainNav" aria-label="Головна навігація">
+        <ul class="nav__list">
+          <li><a href="index.html" class="nav__link">Головна</a></li>
+          <li><a href="catalog.html" class="nav__link">Каталог</a></li>
+          <li><a href="favorites.html" class="nav__link">Моя добірка <span class="fav-badge" id="favCount">0</span></a></li>
+          <li><a href="about.html" class="nav__link">Про нас</a></li>
+          <li><a href="contact.html" class="nav__link">Контакти</a></li>
+        </ul>
+      </nav>
+      <div class="header__actions">
+        <button class="theme-btn" id="themeToggle" type="button">🌙</button>
+        <button class="ambient-btn" id="ambientToggle" type="button" aria-label="Увімкнути атмосферу галереї" aria-pressed="false" title="Атмосфера галереї">
+          <span class="ambient-btn__icon" id="ambientIcon" aria-hidden="true">🔈</span>
+          <span class="ambient-btn__label">Атмосфера галереї</span>
+        </button>
+        <span class="sr-only" id="ambientStatus" role="status" aria-live="polite"></span>
+        <button class="burger" id="burgerBtn" type="button" aria-label="Меню" aria-controls="mainNav" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="main-content" tabindex="-1">
+    <div class="page-header">
+      <h1>Контакти</h1>
+      <p>Напиши нам щодо виставок, придбання робіт, оренди простору чи співпраці.</p>
+    </div>
+
+    <div class="two-col">
+      <form class="panel" id="contactForm" novalidate>
+        <h2 style="margin-bottom:1.2rem;">Форма зворотного зв’язку</h2>
+        <div class="form-group">
+          <label for="cName">Ім’я та прізвище *</label>
+          <input type="text" id="cName" class="input" placeholder="Олена Коваленко" autocomplete="name" required>
+          <span class="error-msg"></span>
+        </div>
+        <div class="form-group">
+          <label for="cEmail">Електронна пошта *</label>
+          <input type="email" id="cEmail" class="input" placeholder="olena@example.com" autocomplete="email" required>
+          <span class="error-msg"></span>
+        </div>
+        <div class="form-group">
+          <label for="cPhone">Телефон (маска +380) *</label>
+          <input type="tel" id="cPhone" class="input" placeholder="+38 (0__) ___-__-__" autocomplete="tel" required>
+          <span class="error-msg"></span>
+        </div>
+        <div class="form-group">
+          <label for="cMessage">Повідомлення *</label>
+          <textarea id="cMessage" class="input" rows="4" placeholder="Опишіть ваш запит (мінімум 10 символів)..." required></textarea>
+          <span class="error-msg"></span>
+        </div>
+        <button type="submit" class="btn btn--primary btn--full">Надіслати повідомлення</button>
+        <div class="form-status" id="contactStatus" aria-live="polite"></div>
+      </form>
+
+      <aside class="panel">
+        <h2 style="margin-bottom:1rem;">Як нас знайти</h2>
+        <p style="margin-bottom:0.6rem;"><strong>Адреса:</strong> вул. Соборна, 112, м. Рівне</p>
+        <p style="margin-bottom:0.6rem;"><strong>Графік:</strong> Вт–Нд, 11:00 – 20:00</p>
+        <p style="margin-bottom:0.6rem;"><strong>Телефон:</strong> <a href="tel:+380671234567" style="color:var(--accent)">+38 (067) 123-45-67</a></p>
+        <p style="margin-bottom:1.2rem;"><strong>Email:</strong> <a href="mailto:hello@artprostir.ua" style="color:var(--accent)">hello@artprostir.ua</a></p>
+        <div class="contact-map-card">
+          <div class="contact-map-card__pin" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 22s7-6.2 7-13A7 7 0 1 0 5 9c0 6.8 7 13 7 13Z"></path>
+              <circle cx="12" cy="9" r="2.5"></circle>
+            </svg>
+          </div>
+          <strong>Артпростір у Рівному</strong>
+          <p>вул. Соборна, 112</p>
+          <a class="btn btn--outline btn--sm" href="https://www.openstreetmap.org/?mlat=50.620&mlon=26.250#map=15/50.620/26.250" target="_blank" rel="noopener noreferrer">
+            Відкрити карту
+          </a>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <p class="footer__copyright">
+          <img src="assets/logoart.webp" width="48" height="48" alt="" aria-hidden="true">
+          <span>© 2026 Галерея «Артпростір». Усі права захищено.</span>
+        </p>
+        <p class="footer__description">Відкривай сучасне українське мистецтво, зберігай улюблені роботи й розраховуй вартість принтів онлайн.</p>
+      </div>
+      <p class="footer__location">м. Рівне • Сучасне мистецтво та освітні ініціативи</p>
+      <nav class="footer__nav" aria-label="Нижня навігація">
+        <ul>
+          <li><a href="index.html">Головна</a></li>
+          <li><a href="catalog.html">Каталог</a></li>
+          <li><a href="favorites.html">Моя добірка</a></li>
+          <li><a href="about.html">Про нас</a></li>
+          <li><a href="contact.html">Контакти</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="js/main.js" defer></script>
+  <script src="js/validation.js" defer></script>
+  <script src="js/router.js" defer></script>
+</body>
+</html>

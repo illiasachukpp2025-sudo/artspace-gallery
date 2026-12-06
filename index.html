@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#faf9f6">
+  <meta name="color-scheme" content="light dark">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="description" content="Відкривай сучасне українське мистецтво, зберігай улюблені роботи та розраховуй вартість принтів у цифровій галереї «Артпростір».">
+  <title>Артпростір — Головна</title>
+  <link rel="preload" as="image" href="assets/art-1.webp"
+    imagesrcset="assets/art-1-480.webp 480w, assets/art-1-640.webp 640w, assets/art-1.webp 799w"
+    imagesizes="(max-width: 819px) calc(100vw - 32px), (max-width: 1280px) 50vw, 590px"
+    fetchpriority="high">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/theme.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Перейти до основного вмісту</a>
+  <header class="header">
+    <div class="container header__inner">
+      <a href="index.html" class="logo">
+        <img class="logo__image" src="assets/logoart.webp" width="48" height="48" alt="">
+        <span class="logo__text">Артпростір</span><span class="logo__dot"></span>
+      </a>
+      <nav class="nav" id="mainNav" aria-label="Головна навігація">
+        <ul class="nav__list">
+          <li><a href="index.html" class="nav__link">Головна</a></li>
+          <li><a href="catalog.html" class="nav__link">Каталог</a></li>
+          <li><a href="favorites.html" class="nav__link">Моя добірка <span class="fav-badge" id="favCount">0</span></a></li>
+          <li><a href="about.html" class="nav__link">Про нас</a></li>
+          <li><a href="contact.html" class="nav__link">Контакти</a></li>
+        </ul>
+      </nav>
+      <div class="header__actions">
+        <button class="theme-btn" id="themeToggle" type="button">🌙</button>
+        <button class="ambient-btn" id="ambientToggle" type="button" aria-label="Увімкнути атмосферу галереї" aria-pressed="false" title="Атмосфера галереї">
+          <span class="ambient-btn__icon" id="ambientIcon" aria-hidden="true">🔈</span>
+          <span class="ambient-btn__label">Атмосфера галереї</span>
+        </button>
+        <span class="sr-only" id="ambientStatus" role="status" aria-live="polite"></span>
+        <button class="burger" id="burgerBtn" type="button" aria-label="Меню" aria-controls="mainNav" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <!-- Hero carousel -->
+    <section class="hero">
+      <div class="container hero__grid">
+        <div>
+          <span class="hero__tag">Цифрова галерея сучасного мистецтва</span>
+          <h1 aria-label="Мистецтво, яке живе поруч із тобою">Мистецтво, яке <span aria-hidden="true">живе поруч із тобою</span></h1>
+          <p>Досліджуй кураторську колекцію українських митців, зберігай улюблені роботи у власну добірку та розраховуй вартість принтів чи ліцензій онлайн.</p>
+          <div class="hero__btns">
+            <a href="catalog.html" class="btn btn--primary">Перейти до каталогу</a>
+            <a href="favorites.html" class="btn btn--outline">ШІ-Калькулятор вартості</a>
+          </div>
+        </div>
+
+        <div class="swiper hero-swiper" id="heroSwiper" role="region" aria-label="Показ робіт галереї" aria-roledescription="carousel">
+          <div class="swiper-wrapper" id="swiperWrapper"></div>
+          <div class="swiper-pagination"></div>
+          <button class="swiper-button-prev" type="button" aria-label="Попередня робота">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M15 18l-6-6 6-6"></path>
+            </svg>
+          </button>
+          <button class="swiper-button-next" type="button" aria-label="Наступна робота">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M9 18l6-6-6-6"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Топ-роботи -->
+    <section class="section section--alt">
+      <div class="container">
+        <div style="display:flex; justify-content:space-between; align-items:end; margin-bottom:1.75rem; flex-wrap:wrap; gap:1rem;">
+          <div>
+            <h2>Топ-роботи сезону</h2>
+            <p style="color:var(--text-muted)">Найпопулярніші твори за вибором відвідувачів галереї.</p>
+          </div>
+          <a href="catalog.html" class="btn btn--outline btn--sm">Усі роботи →</a>
+        </div>
+        <div class="cards-grid" id="topWorksGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p class="footer__copyright">
+        <img src="assets/logoart.webp" width="48" height="48" alt="" aria-hidden="true">
+        <span>© 2026 Галерея «Артпростір». Усі права захищено.</span>
+      </p>
+      <p class="footer__location">м. Рівне • Сучасне мистецтво та освітні ініціативи</p>
+      <nav class="footer__nav" aria-label="Нижня навігація">
+        <ul>
+          <li><a href="index.html">Головна</a></li>
+          <li><a href="catalog.html">Каталог</a></li>
+          <li><a href="favorites.html">Моя добірка</a></li>
+          <li><a href="about.html">Про нас</a></li>
+          <li><a href="contact.html">Контакти</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="js/main.js" defer></script>
+  <script src="js/home.js" defer></script>
+  <script src="js/router.js" defer></script>
+</body>
+</html>

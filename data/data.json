@@ -1,0 +1,80 @@
+[
+  {
+    "id": 1,
+    "title": "Світло ранкового бетону",
+    "author": "Анна Савченко",
+    "genre": "Абстракція",
+    "technique": "Акрил на полотні",
+    "year": 2026,
+    "basePrice": 4200,
+    "featured": true,
+    "image": "assets/art-1.webp",
+    "palette": ["#2b2d42", "#ef8354"],
+    "description": "Дослідження контрасту індустріальної архітектури та м’якого світанкового світла."
+  },
+  {
+    "id": 2,
+    "title": "Тиша Карпатського хребта",
+    "author": "Дмитро Орлов",
+    "genre": "Пейзаж",
+    "technique": "Олія",
+    "year": 2025,
+    "basePrice": 5800,
+    "featured": true,
+    "image": "assets/art-2.webp",
+    "palette": ["#1f3a3d", "#c85a32"],
+    "description": "Багатошаровий живопис, що передає атмосферну глибину ранкового туману в горах."
+  },
+  {
+    "id": 3,
+    "title": "Цифровий пульс міста",
+    "author": "Олег Ткаченко",
+    "genre": "Цифрове мистецтво",
+    "technique": "Генеративна графіка",
+    "year": 2026,
+    "basePrice": 3100,
+    "featured": true,
+    "image": "assets/art-3.webp",
+    "palette": ["#1d3557", "#e63946"],
+    "description": "Алгоритмічна візуалізація нічного трафіку та ритму мегаполіса."
+  },
+  {
+    "id": 4,
+    "title": "Портрет у теракоті",
+    "author": "Софія Кравчук",
+    "genre": "Портрет",
+    "technique": "Олія",
+    "year": 2025,
+    "basePrice": 4900,
+    "featured": true,
+    "image": "assets/art-4.webp",
+    "palette": ["#5c3d2e", "#e09f3e"],
+    "description": "Експресивний психологічний портрет у теплій земляній гамі."
+  },
+  {
+    "id": 5,
+    "title": "Геометрія рівноваги",
+    "author": "Анна Савченко",
+    "genre": "Абстракція",
+    "technique": "Ліногравюра",
+    "year": 2026,
+    "basePrice": 2600,
+    "featured": false,
+    "image": "assets/art-5.webp",
+    "palette": ["#22223b", "#c9ada7"],
+    "description": "Лімітований ручний відбиток на бавовняному папері щільністю 300 г/м²."
+  },
+  {
+    "id": 6,
+    "title": "Нічний трамвай",
+    "author": "Дмитро Орлов",
+    "genre": "Пейзаж",
+    "technique": "Акрил на полотні",
+    "year": 2024,
+    "basePrice": 3700,
+    "featured": false,
+    "image": "assets/art-6.webp",
+    "palette": ["#264653", "#e9c46a"],
+    "description": "Камерний міський сюжет із відблисками ліхтарів на мокрій бруківці."
+  }
+]
